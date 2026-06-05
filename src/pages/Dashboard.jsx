@@ -99,7 +99,7 @@ export default function Dashboard() {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
 
       {/* Row 1 */}
-      <div style={{ display: 'flex', gap: '16px', alignItems: 'stretch' }}>
+      <div className="flex-responsive" style={{ display: 'flex', gap: '16px', alignItems: 'stretch' }}>
         <div style={{
           flex: '2.4', minWidth: 0,
           backgroundColor: '#1a2035',
@@ -110,7 +110,7 @@ export default function Dashboard() {
             <h3 style={{ fontSize: '15px', fontWeight: '600', color: '#f1f5f9', margin: 0 }}>Today's Sales</h3>
             <span style={{ fontSize: '11.5px', color: '#475569' }}>Sales Summary</span>
           </div>
-          <div style={{ display: 'flex', gap: '10px' }}>
+          <div className="stat-grid-responsive" style={{ display: 'flex', gap: '10px' }}>
             {stats.map(s => <StatCard key={s.label} {...s} />)}
           </div>
         </div>
@@ -118,13 +118,13 @@ export default function Dashboard() {
       </div>
 
       {/* Row 2 */}
-      <div style={{ display: 'flex', gap: '16px', alignItems: 'stretch' }}>
+      <div className="flex-responsive" style={{ display: 'flex', gap: '16px', alignItems: 'stretch' }}>
         <TopProducts />
         <CustomerFulfilment />
       </div>
 
       {/* Row 3 */}
-      <div style={{ display: 'flex', gap: '16px', alignItems: 'stretch' }}>
+      <div className="flex-responsive" style={{ display: 'flex', gap: '16px', alignItems: 'stretch' }}>
         <Earnings />
         <VisitorChart />
       </div>

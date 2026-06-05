@@ -23,20 +23,9 @@ const navItems = [
   { id: 'history',     label: 'History',     icon: History },
 ]
 
-export default function Sidebar({ activePage, setActivePage }) {
+export default function Sidebar({ activePage, setActivePage, sidebarOpen }) {
   return (
-    <aside style={{
-      width: '200px',
-      minWidth: '200px',
-      backgroundColor: '#161b27',
-      borderRight: '1px solid rgba(255,255,255,0.06)',
-      display: 'flex',
-      flexDirection: 'column',
-      padding: '20px 12px',
-      gap: '4px',
-      height: '100vh',
-      overflowY: 'auto',
-    }}>
+    <aside className={`sidebar-container ${sidebarOpen ? 'sidebar-open' : ''}`}>
 
       {/* Nav */}
       <nav style={{ display: 'flex', flexDirection: 'column', gap: '2px', flex: 1 }}>

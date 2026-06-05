@@ -9,19 +9,34 @@ import Navbar from './components/Navbar'
 
 export default function App() {
   const [activePage, setActivePage] = useState('dashboard')
+  const [sidebarOpen, setSidebarOpen] = useState(false)
 
   return (
     <BrowserRouter>
-      <div style={{ display: 'flex', height: '100vh', overflow: 'hidden' }}>
+      <div style={{ display: 'flex', height: '100vh', overflow: 'hidden', position: 'relative' }}>
+        {/* Mobile Sidebar Backdrop Overlay */}
+        <div 
+          className={`sidebar-overlay ${sidebarOpen ? 'sidebar-open' : ''}`} 
+          onClick={() => setSidebarOpen(false)}
+        />
+
         {/* Sidebar — fixed left column */}
-        <Sidebar activePage={activePage} setActivePage={setActivePage} />
+        <Sidebar 
+          activePage={activePage} 
+          setActivePage={(page) => {
+            setActivePage(page)
+            setSidebarOpen(false) // Close sidebar drawer when page changes on mobile
+          }} 
+          sidebarOpen={sidebarOpen}
+          setSidebarOpen={setSidebarOpen}
+        />
 
         {/* Main content — takes remaining width */}
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-          <Navbar />
+          <Navbar onToggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
 
           {/* Scrollable page area */}
-          <main style={{ flex: 1, overflowY: 'auto', backgroundColor: '#0f1117' }}>
+          <main style={{ flex: 1, overflowY: 'auto', backgroundColor: '#0f1117', padding: '20px' }}>
             <Routes>
               <Route path="/" element={<Dashboard />} />
               <Route path="/profile" element={<Profile />} />

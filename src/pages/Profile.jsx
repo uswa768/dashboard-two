@@ -11,7 +11,7 @@ export default function Profile() {
       <h2 style={{ fontSize: '20px', fontWeight: '700', color: '#f1f5f9', margin: 0 }}>Profile</h2>
 
       {/* Profile Card */}
-      <div style={{
+      <div className="flex-responsive" style={{
         backgroundColor: '#1a2035', border: '1px solid rgba(255,255,255,0.06)',
         borderRadius: '16px', padding: '24px',
         display: 'flex', alignItems: 'center', gap: '24px',
@@ -36,7 +36,7 @@ export default function Profile() {
       </div>
 
       {/* Stats */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '12px' }}>
+      <div className="grid-responsive-4" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '12px' }}>
         {stats.map(s => (
           <div key={s.label} style={{
             backgroundColor: '#1a2035', border: '1px solid rgba(255,255,255,0.06)',
@@ -54,7 +54,7 @@ export default function Profile() {
         borderRadius: '16px', padding: '24px',
       }}>
         <h4 style={{ fontSize: '15px', fontWeight: '600', color: '#f1f5f9', margin: '0 0 20px' }}>Personal Information</h4>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+        <div className="grid-responsive-2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
           {[
             { label: 'Full Name',  value: 'John Doe'               },
             { label: 'Username',   value: '@johndoe'               },

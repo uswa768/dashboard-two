@@ -23,40 +23,42 @@ export default function Orders() {
         border: '1px solid rgba(255,255,255,0.06)',
         borderRadius: '16px', overflow: 'hidden',
       }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
-          <thead>
-            <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-              {['Order ID', 'Product', 'Customer', 'Date', 'Amount', 'Status'].map(h => (
-                <th key={h} style={{
-                  textAlign: 'left', padding: '14px 20px',
-                  fontSize: '11.5px', color: '#475569',
-                  fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.05em',
-                }}>{h}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {orders.map((o, i) => {
-              const s = statusStyles[o.status]
-              return (
-                <tr key={o.id} style={{ borderBottom: i < orders.length - 1 ? '1px solid rgba(255,255,255,0.04)' : 'none' }}>
-                  <td style={{ padding: '14px 20px', color: '#4fd1c5', fontWeight: '600' }}>{o.id}</td>
-                  <td style={{ padding: '14px 20px', color: '#e2e8f0' }}>{o.product}</td>
-                  <td style={{ padding: '14px 20px', color: '#94a3b8' }}>{o.customer}</td>
-                  <td style={{ padding: '14px 20px', color: '#475569' }}>{o.date}</td>
-                  <td style={{ padding: '14px 20px', color: '#e2e8f0', fontWeight: '600' }}>{o.amount}</td>
-                  <td style={{ padding: '14px 20px' }}>
-                    <span style={{
-                      padding: '4px 10px', borderRadius: '8px',
-                      fontSize: '11.5px', fontWeight: '600',
-                      color: s.color, backgroundColor: s.bg,
-                    }}>{o.status}</span>
-                  </td>
-                </tr>
-              )
-            })}
-          </tbody>
-        </table>
+        <div style={{ overflowX: 'auto' }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: '600px' }}>
+            <thead>
+              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+                {['Order ID', 'Product', 'Customer', 'Date', 'Amount', 'Status'].map(h => (
+                  <th key={h} style={{
+                    textAlign: 'left', padding: '14px 20px',
+                    fontSize: '11.5px', color: '#475569',
+                    fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.05em',
+                  }}>{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {orders.map((o, i) => {
+                const s = statusStyles[o.status]
+                return (
+                  <tr key={o.id} style={{ borderBottom: i < orders.length - 1 ? '1px solid rgba(255,255,255,0.04)' : 'none' }}>
+                    <td style={{ padding: '14px 20px', color: '#4fd1c5', fontWeight: '600' }}>{o.id}</td>
+                    <td style={{ padding: '14px 20px', color: '#e2e8f0' }}>{o.product}</td>
+                    <td style={{ padding: '14px 20px', color: '#94a3b8' }}>{o.customer}</td>
+                    <td style={{ padding: '14px 20px', color: '#475569' }}>{o.date}</td>
+                    <td style={{ padding: '14px 20px', color: '#e2e8f0', fontWeight: '600' }}>{o.amount}</td>
+                    <td style={{ padding: '14px 20px' }}>
+                      <span style={{
+                        padding: '4px 10px', borderRadius: '8px',
+                        fontSize: '11.5px', fontWeight: '600',
+                        color: s.color, backgroundColor: s.bg,
+                      }}>{o.status}</span>
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   )

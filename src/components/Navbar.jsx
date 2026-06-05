@@ -1,4 +1,4 @@
-export default function Navbar() {
+export default function Navbar({ onToggleSidebar }) {
   return (
     <header style={{
       display: 'flex', alignItems: 'center', justifyContent: 'space-between',
@@ -8,6 +8,11 @@ export default function Navbar() {
       gap: '16px',
       flexShrink: 0,
     }}>
+      {/* Hamburger Menu Toggle */}
+      <button className="menu-toggle-btn" onClick={onToggleSidebar} aria-label="Toggle Sidebar">
+        ☰
+      </button>
+
       {/* Search */}
       <div style={{
         display: 'flex', alignItems: 'center', gap: '10px',
